@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Материалы для презентации</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e8f3f5;background:#0b1c28;font:17px/1.5 "Segoe UI",sans-serif}main{max-width:1450px;padding:4vw;margin:auto}header,nav,summary{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{justify-content:space-between}b,small{font-weight:650;color:#79e3c3;letter-spacing:.11em}nav{gap:20px}a{color:inherit;text-underline-offset:.22em;text-decoration-color:#6a8b94}a:hover{color:#79e3c3}h1{font-size:clamp(34px,4.4vw,70px);line-height:1.04;margin:65px 0 16px;letter-spacing:-.035em}h2{font-size:32px;margin:50px 0 18px;letter-spacing:-.025em}p{color:#b4cad4;max-width:80ch}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:22px}figure{margin:0;background:#112c3b;border-radius:12px;overflow:hidden;border:1px solid #2b4654}figure img{display:block;width:100%;aspect-ratio:16/9}figure>a{display:block;text-decoration:none}figcaption,summary{padding:10px 15px}figcaption{font-weight:600}small{padding-right:10px;font:15px Consolas,monospace}summary{border-top:1px solid #2b4654;color:#94e7cf;cursor:pointer;font-size:15px}pre{padding:16px;margin:0;background:#071620;white-space:pre;overflow:auto;line-height:1.6;font-size:15px}code{color:#dbeff6}details p{padding:0 16px;font-size:14px;overflow-wrap:anywhere}table{border-collapse:collapse;min-width:340px;width:100%;font-variant-numeric:tabular-nums}td,th{padding:13px;border-bottom:1px solid #32515e;text-align:right}td:first-child,th:first-child{text-align:left}th{color:#91b3c2;font-weight:500}em{color:#ffb38b;font-style:normal}.bar{height:5px;background:#68dbb2;border-radius:6px;min-width:2px}.results{background:#102938;border-radius:13px;overflow:auto;padding:16px 24px}footer{margin-top:42px;color:#a8c0ce}::selection{background:#235e68}
+</style></head>
+<body><main><header><b>CITY EVOLUTION</b><nav><a href="#shots">Кадры</a><a href="#test">Эксперимент</a><a href="#code">Код</a></nav></header>
+<h1>Как город учится строиться</h1>
+<p>Нажмите на кадр, чтобы открыть его в полном размере. Все изображения подготовлены для слайдов 16∶9. Под примерами кода есть текст, который можно выделить и скопировать.</p>
+<h2 id="shots">От поселения до эвакуации</h2>
+<article><figure><a href="01-village.png"><img src="01-village.png" alt="Первая стоянка"><figcaption><small>01</small>Первая стоянка</figcaption></a></figure>
+<figure><a href="02-city.png"><img src="02-city.png" alt="Город в IV эпохе"><figcaption><small>02</small>Город в IV эпохе</figcaption></a></figure>
+<figure><a href="03-industry.png"><img src="03-industry.png" alt="Промышленный квартал"><figcaption><small>03</small>Промышленный квартал</figcaption></a></figure>
+<figure><a href="04-pollution.png"><img src="04-pollution.png" alt="Загрязнение воздуха"><figcaption><small>04</small>Загрязнение воздуха</figcaption></a></figure>
+<figure><a href="05-noise.png"><img src="05-noise.png" alt="Шум в кварталах"><figcaption><small>05</small>Шум в кварталах</figcaption></a></figure>
+<figure><a href="06-rail.png"><img src="06-rail.png" alt="Пригородный поезд"><figcaption><small>06</small>Пригородный поезд</figcaption></a></figure>
+<figure><a href="07-alert.png"><img src="07-alert.png" alt="Утечка в промзоне"><figcaption><small>07</small>Утечка в промзоне</figcaption></a></figure>
+<figure><a href="08-staff.png"><img src="08-staff.png" alt="Кризисный штаб"><figcaption><small>08</small>Кризисный штаб</figcaption></a></figure>
+<figure><a href="09-report.png"><img src="09-report.png" alt="Отчёт после эвакуации"><figcaption><small>09</small>Отчёт после эвакуации</figcaption></a></figure></article>
+<p>Кадры получены в автономных демоверсиях транспорта и штаба. Снимок отчёта относится к игре с seed 1. В контрольном опыте ниже использован другой мир.</p>
+<h2 id="test">Одна карта, две стратегии</h2>
+<p>Карта 64 × 64, seed 42. В каждой эпохе стартовый геном и победитель отбора заново проходят один и тот же сценарий. Более высокий fitness означает лучший результат по критериям данной эпохи.</p>
+<article><div class="results"><b>ГОРОД　 /　 FITNESS</b><table><thead><tr><th>Эпоха</th><th>До</th><th>После</th><th>Генов изменено</th></tr></thead><tbody>
+<tr><td>I</td><td>3,3580</td><td><b>3,3941</b></td><td>20 / 37</td></tr><tr><td>II</td><td>3,3516</td><td><em>3,3376</em></td><td>14 / 37</td></tr><tr><td>III</td><td>3,2980</td><td><b>3,3430</b></td><td>32 / 37</td></tr><tr><td>IV</td><td>2,5166</td><td><b>3,2189</b></td><td>20 / 37</td></tr><tr><td>V</td><td>3,3806</td><td><b>3,4266</b></td><td>5 / 37</td></tr>
+</tbody></table><p>В четырёх эпохах из пяти оценка выросла. У победителя второй эпохи в контрольном прогоне результат оказался ниже исходного.</p></div>
+<div class="results"><b>ШТАБ　 /　 ПЯТЬ ПОПЫТОК</b><table><thead><tr><th>План</th><th>Балл из 100</th><th>Вывезено</th></tr></thead><tbody>
+<tr><td>№ 1</td><td>22<div class="bar" style="width:22%"></div></td><td>67</td></tr><tr><td>№ 2</td><td>79<div class="bar" style="width:79%"></div></td><td>85</td></tr><tr><td>№ 3</td><td>70<div class="bar" style="width:70%"></div></td><td>91</td></tr><tr><td>№ 4</td><td>68<div class="bar" style="width:68%"></div></td><td>51</td></tr><tr><td>№ 2</td><td>79<div class="bar" style="width:79%"></div></td><td>85</td></tr>
+</tbody></table><p>На снимке IV эпохи при seed 42 штаб повторил план № 2. Больше людей вывез план № 3. На итоговый балл влияют победа, выживаемость и число активных очагов на пике.</p></div></article>
+<h2 id="code">Механики в исходном коде</h2><article>
+<figure><a href="10-selection.png"><img src="10-selection.png" alt="Как появляется новое поколение"><figcaption><small>10</small>Как появляется новое поколение</figcaption></a><details><summary>Показать исходный текст</summary><p>Два родителя дают потомка. Его параметры проходят мутацию, а лучшие стратегии переходят в следующее поколение отдельно.</p><pre><code>        List&lt;Genome&gt; children = new ArrayList&lt;&gt;(count);
+        while (children.size() &lt; count) {
+            Individual a = GeneticOperators.select(sorted, cfg, rng);
+            Individual b = GeneticOperators.select(sorted, cfg, rng);
+            double[] child = GeneticOperators.crossover(a.genome().toArray(), b.genome().toArray(), cfg, rng);
+            child = GeneticOperators.mutate(child, cfg, sigmaScale, rng);
+            children.add(new Genome(child));
+        }
+        return children;</code></pre><p>evolution-core/src/main/java/ru/citysim/evolution/EvolutionEngine.java · 170–178</p></details></figure>
+<figure><a href="11-genes.png"><img src="11-genes.png" alt="Что меняется при мутации"><figcaption><small>11</small>Что меняется при мутации</figcaption></a><details><summary>Показать исходный текст</summary><p>У каждого из 37 генов есть вероятность изменения. Величина сдвига случайна, а clamp удерживает значение в пределах от 0 до 1.</p><pre><code>        double[] g = genes.clone();
+        double sigma = cfg.mutationSigma() * sigmaScale;
+        for (int i = 0; i &lt; g.length; i++) {
+            if (rng.chance(cfg.mutationRate())) {
+                g[i] = clamp(g[i] + rng.gaussian() * sigma);
+            }
+        }</code></pre><p>evolution-core/src/main/java/ru/citysim/evolution/GeneticOperators.java · 74–80</p></details></figure>
+<figure><a href="12-fitness.png"><img src="12-fitness.png" alt="За что город получает баллы"><figcaption><small>12</small>За что город получает баллы</figcaption></a><details><summary>Показать исходный текст</summary><p>Чище воздух — выше экологическая оценка. Пробки и расходы уменьшают результат. Ниже в функции учитываются прогресс эпохи и провал.</p><pre><code>        double g = 1 - st.avgPollution();
+        double t = clamp(st.avgCongestion() / 1.5, 0, 1);
+        double cost = es.money &amp;&amp; st.incomeSum() &gt; 0 ? clamp(st.expensesSum() / st.incomeSum(), 0, 1)
+                : es.money ? 1 : 0;
+        double[] terms = {p, s, e, g, t, cost};
+        double fitness = w[0] * p + w[1] * s + w[2] * e + w[3] * g - w[4] * t - w[5] * cost;</code></pre><p>simulation-engine/src/main/java/ru/citysim/simulation/Fitness.java · 52–57</p></details></figure>
+<figure><a href="13-pollution.png"><img src="13-pollution.png" alt="Как пробки влияют на воздух"><figcaption><small>13</small>Как пробки влияют на воздух</figcaption></a><details><summary>Показать исходный текст</summary><p>У дорог с уровнем от 3 нагрузка добавляет кварталу шум и загрязнение. Здесь же железная дорога даёт отдельный вклад в шум.</p><pre><code>        for (int i = 0; i &lt; c.map.size(); i++) {
+            int level = c.map.road[i];
+            if (level &lt; 3 &amp;&amp; !c.map.railAt(i)) continue;
+            int d = ds.of(i);
+            if (c.map.railAt(i)) c.noise[d] += .017f;
+            if (level &lt; 3) continue;
+            double traffic = Math.min(1.6, c.congestion[i]);
+            c.noise[d] += traffic * .065 + (Tiles.highway(c.map.roadKind[i]) ? .017 : .001);
+            p[d] += traffic * .014;
+        }</code></pre><p>simulation-engine/src/main/java/ru/citysim/simulation/Services.java · 71–80</p></details></figure>
+<figure><a href="14-factories.png"><img src="14-factories.png" alt="Откуда берётся промышленный шум"><figcaption><small>14</small>Откуда берётся промышленный шум</figcaption></a><details><summary>Показать исходный текст</summary><p>Вклад завода зависит от занятости. Зоны отдыха с отрицательным показателем загрязнения уменьшают и шум.</p><pre><code>        for (Building b : c.buildings) {
+            if (!b.operating()) {
+                continue;
+            }
+            BuildingType t = c.type(b);
+            double noise = switch (t.category) {
+                case INDUSTRY -&gt; .26 * (.3 + .7 * staffing(b,t));
+                case AIRPORT -&gt; .75;
+                case BUS, RAIL -&gt; .19;
+                case LEISURE -&gt; t.pollution &lt; 0 ? -.14 : 0;
+                default -&gt; 0;
+            };</code></pre><p>simulation-engine/src/main/java/ru/citysim/simulation/Services.java · 81–92</p></details></figure>
+<figure><a href="15-planning.png"><img src="15-planning.png" alt="Где строить жильё"><figcaption><small>15</small>Где строить жильё</figcaption></a><details><summary>Показать исходный текст</summary><p>Планировщик поощряет близость парков и служб. Геном меняет их приоритеты, а штраф за грязный воздух и шум зафиксирован в коде.</p><pre><code>            case HOUSING -&gt; {
+                score += frontage(c, x0, y0);
+                if (near(c, x0, y0, t.w, t.h, Category.INDUSTRY, radius)) {
+                    score -= 1.6 * s.industryDistance;
+                }
+                score += 0.8 * s.parksNearHousing * c.coverage(Category.LEISURE, d);
+                score += 0.8 * s.servicesNearHousing * (c.coverage(Category.HEALTH, d)
+                        + c.coverage(Category.POLICE, d) + c.coverage(Category.EDUCATION, d)) / 3;
+                score += .5 * c.coverage(Category.COMMERCE, d);
+                score -= .9 * c.pollution[d] + .86 * c.noise[d];
+            }</code></pre><p>simulation-engine/src/main/java/ru/citysim/simulation/Planner.java · 488–498</p></details></figure>
+<figure><a href="16-hq.png"><img src="16-hq.png" alt="Как штаб выбирает план"><figcaption><small>16</small>Как штаб выбирает план</figcaption></a><details><summary>Показать исходный текст</summary><p>Сначала штаб пробует каждый план. Затем к среднему баллу добавляет бонус за редкие попытки. Сами четыре набора весов остаются прежними.</p><pre><code>export function choosePlan(log) {
+  const values = plans.map((_,i) =&gt; log.filter(r=&gt;r.plan===i).map(r=&gt;r.score));
+  const utility = values.map(v=&gt;v.length ? v.reduce((a,b)=&gt;a+b)/v.length +
+    14*Math.sqrt(Math.log(log.length+1)/v.length) : Infinity);
+  return utility.indexOf(Math.max(...utility));
+}</code></pre><p>client/js/crisis-engine.js · 17–22</p></details></figure>
+<figure><a href="17-path.png"><img src="17-path.png" alt="Как колонна ищет дорогу"><figcaption><small>17</small>Как колонна ищет дорогу</figcaption></a><details><summary>Показать исходный текст</summary><p>Поиск в ширину обходит связанные клетки дороги. Закрытые участки пропускаются. Если пути нет, функция возвращает null.</p><pre><code>  const parent=new Int32Array(w*h).fill(-1),queue=[a];
+  parent[a]=a;
+  for(let i=0;i&lt;queue.length&amp;&amp;parent[b]&lt;0;i++){
+    const k=queue[i];
+    for(const n of [k+w,k+1,k-w,k-1]){
+      if(parent[n]&gt;=0||!connected(map,k,n))continue;
+      if(closed(n%w,Math.floor(n/w)))continue;
+      parent[n]=k;queue.push(n);
+    }
+  }
+  if(parent[b]&lt;0)return null;</code></pre><p>client/js/outbreak.js · 120–130</p></details></figure></article><footer>Результаты контрольной проверки 16 декабря 2026 года</footer></main></body></html>
