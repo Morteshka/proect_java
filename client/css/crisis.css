@@ -1,0 +1,117 @@
+.crisis { --cr-red:#ea3346; position:fixed; inset:0; width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:0;border:0;background:#0d141e;color:#eef3f8;font:14px/1.45 'Golos Text','Segoe UI',sans-serif;overflow:hidden }
+.crisis[open]{display:grid;grid-template-columns:1fr 314px}
+.crisis *{box-sizing:border-box}
+.crisis button{font:inherit;color:inherit;background:#253142;border:1px solid #394658;border-radius:7px;cursor:pointer;padding:7px 10px}
+.crisis button:hover,.crisis button:focus-visible{background:#3a495e}
+.cr-stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:#1e2739}
+.cr-stage:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 86px #ca112947,inset 0 0 0 2px #df455655}
+.protocol .cr-stage:after{box-shadow:inset 0 0 140px #e8203988,inset 0 0 0 4px #ee3646}
+.cr-city,.cr-heat{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.cr-city{cursor:grab}
+.cr-heat{pointer-events:none}
+.cr-stage header,.cr-title,.cr-buttons,.cr-numbers,.cr-feed>div{display:flex;align-items:center;gap:8px}
+.cr-stage header{position:absolute;top:16px;left:16px;right:16px;background:#0c1320ed;padding:9px 12px;border-radius:10px}
+.cr-stage header strong{margin-right:auto;font-size:17px}
+.cr-stage header b{color:#ff6875;letter-spacing:1px;margin-right:6px}
+.crisis time,.cr-status,.cr-numbers b,.cr-history div{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+.cr-stage time{font-weight:bold;font-size:16px}
+.cr-status{position:absolute;top:84px;left:50%;transform:translateX(-50%);white-space:pre;background:#0b1521de;padding:7px 14px;border-radius:6px}
+.cr-status:empty,.cr-scene:empty{display:none}
+.protocol .cr-status{background:#c91e36;font-size:20px;font-weight:bold}
+.cr-scene{position:absolute;top:25%;left:0;right:0;text-align:center;padding:12px;background:linear-gradient(90deg,transparent,#130f19da,transparent);font-size:clamp(18px,3vw,34px);font-weight:700;pointer-events:none}
+.cr-feed{position:absolute;bottom:22px;left:22px;width:min(456px,calc(100% - 44px));box-shadow:0 12px 40px #090e1e70;border-radius:9px;overflow:hidden;background:#0a101df2}
+.cr-feed>div{background:#171f2b;gap:12px}
+.cr-feed b{background:#d91e38;letter-spacing:1px;padding:8px 13px;color:white}
+.cr-feed span{font-size:10px;color:#a8b5c5;letter-spacing:1.6px}
+.cr-feed button{background:transparent;text-align:left;width:100%;min-height:76px;padding:12px 16px;font-weight:600;font-size:16px;border:0;border-radius:0}
+.crisis aside{background:#101925;padding:18px;overflow:auto;min-height:0;border-left:1px solid #364454}
+.cr-title{justify-content:space-between}
+.crisis h2{margin:0;font-size:21px}
+.crisis h3{margin:19px 0 12px;font-size:16px}
+.crisis aside button{font-size:12px;padding:7px 8px}
+.cr-numbers{justify-content:space-between;margin:19px 0;color:#a2b3c6;font-size:12px}
+.cr-numbers b{display:block;color:white;font-size:23px}
+.cr-numbers>div:nth-child(2) b{color:#ff6473}
+.cr-mini{width:100%;display:block;background-color:#080e17;background-image:linear-gradient(#1b2634 1px,transparent 1px),linear-gradient(90deg,#1b2634 1px,transparent 1px);background-size:22px 22px;border-radius:9px;border:1px solid #30404e}
+.cr-legend,.crisis small,.cr-plan,.crisis details{display:block;color:#a5b6c9;font-size:12px;line-height:1.55;margin-top:8px}
+.crisis details{cursor:pointer}
+.cr-sliders label{display:grid;grid-template-columns:1fr auto;align-items:center;margin:9px 0}
+.cr-sliders output{font-size:12px}
+.cr-sliders input{grid-column:span 2;width:100%;margin:5px 0;cursor:pointer}
+.cr-buttons{margin-top:14px}
+.cr-toggle{display:none}
+.cr-history,.cr-result{position:absolute;inset:0;z-index:3;overflow:auto;padding:5vh 6vw;background:#09101beb}
+.cr-result:not([hidden]){display:grid;place-items:center}
+.cr-result article{padding:26px;background:#162130;border:1px solid #42536a;max-width:480px;border-radius:14px}
+.cr-result h2{font-size:28px;margin:6px 0}
+.cr-result svg{width:100%;background:#0b1420;border-radius:6px}
+.cr-result small{display:inline}
+.cr-result button:first-of-type{background:#c9233e}
+.cr-history{z-index:4}
+.cr-history div{white-space:pre-line;line-height:2;color:#deebf6}
+.cr-history h2{margin:18px 0}
+@media(max-width:850px){
+.crisis[open]{grid-template-columns:100%;grid-template-rows:100%}
+.crisis aside{position:absolute;top:74px;right:8px;bottom:60px;width:min(320px,96%);display:none;z-index:1;border-radius:12px}
+.crisis.show-hq aside{display:block}
+.crisis .cr-toggle{position:absolute;bottom:12px;right:12px;display:block;z-index:2}
+.cr-feed{bottom:59px;left:10px;width:min(420px,calc(100% - 20px))}
+.cr-feed button{font-size:14px;min-height:60px}
+.cr-stage header{top:8px;left:8px;right:8px}
+.cr-stage header strong,.cr-feed span{display:none}
+.cr-stage header b{margin-right:auto}
+.cr-status{top:72px;font-size:12px}
+.cr-scene{top:30%}
+}
+@media(prefers-reduced-motion:reduce){.cr-city{transition:none}}
+
+/* Эфир и оперативная карта */
+.crisis .cr-legend i{display:inline-block;width:10px;height:10px;background:#ff544c;border-radius:2px}
+.crisis .cr-legend i:nth-child(2){background:#ffc548}
+.crisis .cr-legend i:nth-child(3){background:#56d5a5}
+.cr-air{margin:9px 0 3px;color:#d3ebf7;font-size:13px;font-weight:600}
+.cr-loss{font-size:12px;color:#ffb5ab;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.crisis aside .cr-cordon{width:100%;margin:9px 0 0;text-align:left;background:#13332f;border:1px solid #347a65;color:#80efc8;padding:8px 11px}
+.cr-cordon strong,.cr-cordon span{display:block}
+.cr-cordon span{margin-top:5px;font:13px Consolas,monospace;color:#d0ede4}
+.crisis aside .cr-cordon:hover{background:#1b463e}
+.cr-locate{margin:8px 0;gap:5px}
+.cr-track{gap:5px;margin:6px 0}
+.crisis aside .cr-track button{flex:1;padding:8px 2px;color:#ffe1a3;background:#322f29;border:1px solid #62573e}
+.crisis aside .cr-sites button{font-size:12px;white-space:nowrap}
+.crisis aside .cr-sites button:nth-child(2){color:#ffb6b0;background:#41232c;border-color:#82414a}
+.crisis aside .cr-sites button:last-child{flex:.69;color:#ffc49c;background:#3c2b21;border-color:#845539}
+.crisis aside .cr-sites button[aria-pressed=true]{color:#1c2330;background:#ffcd70;border-color:#ffc35c}
+.crisis aside .cr-track button[aria-pressed=true]{color:#1c2330;background:#ffcd70;border-color:#ffc35c}
+.crisis aside .cr-ground button{font-size:11px;background:#1a3043;color:#b9e2ff;border-color:#36566b}
+.crisis button:disabled{opacity:.5;cursor:default}
+.cr-feed{width:min(490px,calc(100% - 44px));border:1px solid #495162}
+.cr-feed b{padding:6px 12px;animation:cr-led 2s ease-in-out infinite}
+.cr-feed b:before{content:'●';font-size:11px;margin-right:8px}
+.cr-feed>div>span{font-size:10px;color:#c0cdd9}
+.cr-feed button{display:flex;align-items:center;gap:14px;padding:12px;min-height:105px}
+.cr-feed canvas{width:118px;height:80px;object-fit:cover;flex-shrink:0;border-radius:3px;filter:contrast(110%)}
+.cr-feed button span{letter-spacing:normal;color:#fff;font-size:18px;line-height:1.2}
+.cr-feed button small{margin-top:5px;color:#c5d3e2;font-weight:400;font-size:13px;line-height:1.35}
+.cr-feed footer{background:#a5152c;overflow:hidden;padding:4px 0}
+.cr-feed footer span{display:inline-block;white-space:nowrap;letter-spacing:.5px;color:white;font:12px Consolas,monospace;animation:cr-scroll 22s linear infinite}
+.cr-paused .cr-feed *{animation-play-state:paused}
+@keyframes cr-led{50%{background:#fc3544}}
+@keyframes cr-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px),(max-height:590px){
+.cr-feed{width:calc(100% - 20px)}
+.cr-feed button{min-height:74px;padding:8px;gap:8px}
+.cr-feed button span{font-size:14px;display:block}
+.cr-feed button small{font-size:11px}
+.cr-feed footer span{display:inline-block}
+.cr-feed canvas{width:78px;height:58px}
+.cr-feed b{font-size:11px}
+.cr-stage header{gap:4px;padding:5px}
+.cr-stage header b{font-size:11px}
+.cr-stage header button{font-size:12px;padding:6px}
+}
+@media(prefers-reduced-motion:reduce){.cr-feed b,.cr-feed footer span{animation:none}}
+
+.cinema .cr-feed,.cinema .cr-scene,.cinema .cr-status,.cinema [data-action=pause]{visibility:hidden}
+.cinema .cr-stage:after{box-shadow:inset 0 0 100px #110c0a99}
+

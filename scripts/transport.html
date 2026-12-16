@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Транспорт и шум · City Evolution</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#172b36;color:#fff4db;font:14px "Segoe UI",sans-serif}
+canvas{width:100%;height:100%;display:block;touch-action:none;outline:0;cursor:grab}canvas:active{cursor:grabbing}
+main{position:fixed;inset:0}header,footer{position:fixed;left:16px;right:16px;pointer-events:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{top:16px}footer{bottom:16px;justify-content:space-between}
+nav,section{display:flex;align-items:center;gap:4px;padding:6px;border-radius:12px;background:#102633f5;border:1px solid #53656c;box-shadow:0 3px 15px #101e2b30;pointer-events:auto}
+section{padding:10px 16px;display:grid;gap:2px;max-width:500px}b{font-size:15px}small{font-size:12px;color:#b5cbc9}
+button,select{font:inherit;font-weight:600;background:#243c49;border:0;border-radius:7px;cursor:pointer;color:inherit;padding:9px 13px}
+button:hover,select:hover{background:#385363}button[aria-pressed=true]{background:#ffd082;color:#192f3a}button:disabled{opacity:.42;cursor:default}
+select{color:#8ce4cf}a{color:#a5e0d1}nav{overflow:auto;max-width:100%}
+@media(max-width:800px){header,footer{left:6px;right:6px;gap:5px}header{top:6px}footer{bottom:6px}button,select{font-size:12px;padding:7px 9px}section{padding:7px 11px}small{font-size:11px}}
+</style>
+<main><canvas aria-label="Изометрическая карта города"></canvas></main>
+<header>
+<nav><select aria-label="Эпоха"><option>Ⅰ · Поселение</option><option>Ⅱ · Средневековье</option><option>Ⅲ · Промышленность</option><option selected>Ⅳ · Город</option></select>
+<button id="pause">Пауза</button></nav>
+<nav id="places"><button data-go="city">Центр</button><button data-go="bus">Автобус</button><button data-go="depot">Депо</button><button data-go="train">Поезд</button><button data-go="rail">Вокзал</button><button data-go="ramp">Развязка</button><button data-go="air">Аэропорт</button><button data-go="lot">Парковка</button><button data-go="site">Стройка</button></nav>
+</header>
+<footer>
+<section><b></b><small></small></section>
+<nav id="layers"><button data-ov="none" aria-pressed="true">Карта</button><button data-ov="traffic">Пробки</button><button data-ov="noise">Шум</button><button data-ov="pollution">Загрязнение</button></nav>
+</footer>
+<!-- imports -->
+<script type="module">
+import {IsoMap} from 'iso.js';
+const [cat,shots]=/* snapshots */;
+const $=q=>document.querySelector(q);
+const m=new IsoMap($('canvas'),cat),f=m.vehicles;
+let focus='',turn=0;
+function info(label,desc){
+  $('b').textContent=label;$('small').textContent=desc;
+}
+function places(name){
+  const d=m.data;
+  if(name==='city')return [{x:d.centerX,y:d.centerY}];
+  if(name==='lot')return f.byCat('PARKING').filter(b=>['parking_lot','car_park'].includes(f.type(b).id));
+  if(name==='site')return [...d.buildings.values()].filter(b=>b.state===0);
+  if(name==='air')return f.byCat('AIRPORT');
+  if(name==='depot')return f.byCat('BUS');
+  if(name==='rail')return f.byCat('RAIL');
+  if(name==='bus')return f.list.filter(v=>v.role==='bus').sort((a,b)=>a.number-b.number);
+  if(name==='train')return f.transit.rail?[f.transit.rail]:[];
+  if(name==='ramp')return d.roadTiles.filter(i=>d.kind[i]===6).map(i=>({x:i%d.w+.5,y:Math.floor(i/d.w)+.5}));
+  return [];
+}
+function position(name,b){
+  const d=m.data;
+  if(name==='bus')return [b.fx,b.fy];
+  if(name==='train')return d.railAxis===0?[b.p,d.railLine+.5]:[d.railLine+.5,b.p];
+  return [b.x+(b.w||0)/2,b.y+(b.h||0)/2];
+}
+function point(name){
+  const list=places(name);
+  if(!list.length)return;
+  turn=focus===name?(turn+1)%list.length:0;focus=name;
+  const b=list[turn],p=position(name,b);
+  m.centerOn(...p,name==='city'?($('select').selectedIndex<2?1.95:1.04):name==='air'?Math.min(2.35,m.cw/350):2.22);
+  m.camY-=18;
+  for(const btn of document.querySelectorAll('[data-go]'))btn.setAttribute('aria-pressed',String(btn.dataset.go===focus));
+  const summary={
+    lot:['Парковка','Машины выезжают с занятых мест. Нажмите ещё раз для смены стоянки.'],
+    site:['Строительная площадка','Строители в жёлтых касках и сигнальных жилетах работают у каркаса.'],
+    city:['Центр города','Масштаб меняется колёсиком. Перетащите карту или выберите здание.'],
+    air:['Пассажирский терминал','Посадка, стоянка и вылет. Шум у полосы влияет на выбор жилья.'],
+    bus:['Автобус №'+b.number,'Жилой квартал, место работы или торговли, возвращение в депо.'],
+    depot:['Автобусное депо','Остановки отмечены синими табличками. Нажмите ещё раз для смены депо.'],
+    train:['Пригородный поезд','Состав останавливается у двух вокзалов. На переездах машины уступают.'],
+    rail:['Железнодорожный вокзал','Повторное нажатие переключает станцию.'],
+    ramp:['Петлевая развязка','Боковая дорога связывает два съезда с магистрали.']
+  }[name];
+  info(summary[0],summary[1]);
+}
+function load(){
+  const s=shots[$('select').selectedIndex];
+  m.setSnapshot(s,{recenter:true});
+  m.selected=null;
+  f.time=0;f.seed=12345;
+  for(let i=0;i<60;i++)f.update(.05);
+  for(const btn of document.querySelectorAll('[data-go]'))btn.disabled=!places(btn.dataset.go).length;
+  focus='';point(places('air').length?'air':'city');
+}
+$('select').onchange=load;
+$('#places').onclick=e=>{if(e.target.dataset.go)point(e.target.dataset.go);};
+$('#layers').onclick=e=>{
+  if(!e.target.dataset.ov)return;
+  m.overlay=e.target.dataset.ov;m.dirty=true;
+  for(const b of document.querySelectorAll('[data-ov]'))b.setAttribute('aria-pressed',String(m.overlay===b.dataset.ov));
+  const label={traffic:'Чем краснее дорога, тем медленнее поток.',noise:'Красным отмечены шумные районы.',pollution:'Красным отмечены районы с загрязнённым воздухом.',none:'Нажмите на карту, чтобы посмотреть данные квартала.'};
+  info(e.target.textContent,label[m.overlay]);
+};
+$('#pause').onclick=()=>{m.playing=!m.playing;$('#pause').textContent=m.playing?'Пауза':'Продолжить';};
+function stopFollow(){
+  focus='';
+  for(const btn of document.querySelectorAll('[data-go]'))btn.setAttribute('aria-pressed','false');
+}
+$('canvas').addEventListener('pointerdown',stopFollow);
+$('canvas').addEventListener('wheel',stopFollow);
+m.on('select',({x,y,building:b})=>{
+  const d=m.data,i=Math.floor(y/d.ds)*d.dw+Math.floor(x/d.ds);
+  const title=b?cat.buildings[b.type].name:'Квартал '+(i+1);
+  info(title,'Население '+d.overlays.population[i]+'  ·  Шум '+Math.round(100*d.overlays.noise[i])+'%  ·  Загрязнение '+Math.round(100*d.overlays.pollution[i])+'%');
+});
+function track(){
+  if(m.playing&&(focus==='train'||focus==='bus')){
+    const list=places(focus),b=list[turn%list.length];
+    if(b){
+      const [x,y]=position(focus,b);
+      m.centerOn(Math.max(0,Math.min(m.data.w,x)),Math.max(0,Math.min(m.data.h,y)));
+      m.camY-=16;
+    }
+  }
+  requestAnimationFrame(track);
+}
+load();track();
+</script></html>

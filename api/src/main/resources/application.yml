@@ -1,0 +1,47 @@
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: application/json,text/plain
+    min-response-size: 2048
+
+spring:
+  application:
+    name: city-evolution
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/cityevolution}
+    username: ${DB_USER:city}
+    password: ${DB_PASSWORD:city}
+    hikari:
+      maximum-pool-size: 10
+  flyway:
+    enabled: true
+  codec:
+    max-in-memory-size: 64MB
+  servlet:
+    multipart:
+      max-file-size: 64MB
+      max-request-size: 64MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: city-evolution
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    root: INFO
+    ru.citysim: INFO

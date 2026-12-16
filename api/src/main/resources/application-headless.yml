@@ -1,0 +1,4 @@
+# Эксперимент без UI: веб-сервер не поднимается.
+spring:
+  main:
+    web-application-type: none

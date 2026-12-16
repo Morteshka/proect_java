@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Модели зданий — City Evolution</title>
+<style>body{background:#2a3850;color:#e9eef6;font:12px sans-serif;margin:0;padding:12px} .row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px} .cell{background:#7fae5a;border-radius:6px;padding:4px;text-align:center;width:150px} canvas{display:block;margin:auto;max-width:100%;height:auto} h3{margin:6px 0}</style></head>
+<body><div id="out"></div>
+<script type="module">
+import { variantCount, buildingSprite, roadSprite, terrainSprite, vehicleSprite, airlinerSprite, resourceSprite, onSpriteReady } from './js/sprites.js';
+const cat = await (await fetch(new URLSearchParams(location.search).get('catalog') || 'api/catalog')).json();
+const out = document.getElementById('out');
+const items = [];
+const epochs = ['PRIMITIVE','MEDIEVAL','INDUSTRIAL','POST_INDUSTRIAL','MODERN'];
+for (const ep of epochs) {
+  const h = document.createElement('h3'); h.textContent = ep; out.appendChild(h);
+  const row = document.createElement('div'); row.className = 'row'; out.appendChild(row);
+  for (const t of cat.buildings.filter(b => b.epoch === ep)) {
+    for (let v = 0; v < variantCount(t); v++) {
+      const cell = document.createElement('div'); cell.className = 'cell';
+      const cv = document.createElement('canvas'); cell.appendChild(cv); cell.append(t.name); row.appendChild(cell);
+      items.push({ cv, spr: buildingSprite(t, 1, v) });
+    }
+  }
+}
+const misc = document.createElement('div'); misc.className = 'row'; out.appendChild(misc);
+const add = (spr, label) => { const cell = document.createElement('div'); cell.className = 'cell'; const cv = document.createElement('canvas'); cell.appendChild(cv); cell.append(label); misc.appendChild(cell); items.push({ cv, spr }); };
+add(buildingSprite(cat.buildings.find(b=>b.id==='market'), 0), 'стройка 2×2');
+add(buildingSprite(cat.buildings.find(b=>b.id==='log_house'), 0), 'стройка 1×1');
+add(buildingSprite(cat.buildings.find(b=>b.id==='school'), 2), 'апгрейд');
+for (const k of ['grass','fertile','forest','water','hill']) add(terrainSprite(k, 1), k);
+for (let l = 1; l <= 5; l++) add(roadSprite(l, 15, false), 'дорога ' + l);
+add(roadSprite(3, 5, true), 'мост');
+for (const k of ['walker','cart','early_car','car80','modern_car','bus','locomotive','railcar']) add(vehicleSprite(k, 0, 1), k);
+add(airlinerSprite(), 'Пассажирский самолёт');
+add(vehicleSprite('worker',0,8*9), 'Строитель');
+add(resourceSprite(3), 'руда');
+function draw() { for (const { cv, spr } of items) { if (!spr.ready) continue; const sc = 0.5 * 1.1; cv.width = spr.width * 1.1; cv.height = spr.height * 1.1; const g = cv.getContext('2d'); g.drawImage(spr.img, 0, 0, spr.width * 1.1, spr.height * 1.1); } }
+onSpriteReady(draw); setTimeout(draw, 300); window.done = true;
+</script></body></html>

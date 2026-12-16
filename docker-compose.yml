@@ -1,0 +1,62 @@
+# Запуск одной командой:  docker compose up --build
+# Сайт:     http://localhost:8080
+# API:      http://localhost:8081/swagger-ui.html, метрики — http://localhost:8081/actuator/metrics
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cityevolution
+      POSTGRES_USER: city
+      POSTGRES_PASSWORD: city
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U city -d cityevolution"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  server:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/cityevolution
+      DB_USER: city
+      DB_PASSWORD: city
+      JAVA_OPTS: "-XX:MaxRAMPercentage=75 -XX:+UseParallelGC"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8081:8080"
+    restart: unless-stopped
+
+  client:
+    build: ./client
+    depends_on:
+      - server
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  # Эксперимент без интерфейса: docker compose --profile headless run --rm headless --size=80 --seed=7
+  headless:
+    profiles: ["headless"]
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/cityevolution
+      DB_USER: city
+      DB_PASSWORD: city
+      SPRING_PROFILES_ACTIVE: headless
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Аутбрейк · Авиация и патрули</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:#101b25;color:#eff4e8;font:15px "Segoe UI",sans-serif;display:grid;place-items:center}
+main{width:min(100%,1250px);background:#192935}
+header,footer{display:flex;align-items:center;gap:14px;padding:0 24px;height:60px}
+header{font-weight:700;letter-spacing:.08em;font-size:13px}
+header i{background:#ff675b;width:8px;height:8px;border-radius:50%}
+header span{margin-left:auto;color:#8edfc5}
+canvas{display:block;width:100%;height:auto}
+button,a{color:inherit;background:#314453;padding:8px 14px;border:none;font:inherit;cursor:pointer;border-radius:6px;text-decoration:none}
+button{min-width:100px}a{color:#8edfc5}
+button:hover,a:hover{background:#465b68}
+input{flex:1;accent-color:#7bdfbc;min-width:32px}
+output{font-variant-numeric:tabular-nums}
+@media(max-width:600px){header span,output{display:none}header,footer{gap:8px;padding:0 12px;font-size:12px}button{min-width:86px}}
+</style>
+<main>
+<header><i></i>АУТБРЕЙК　 /　 АВИАЦИЯ И ПАТРУЛИ<span>IV　ЭПОХА</span></header>
+<canvas width="3980" height="780" aria-label="Апач в полёте, бронемашина, полиция, спецназ, снайпер и тяжёлый заражённый"></canvas>
+<footer><button>Пауза</button><input type="range" min="0" max="8" step=".01" aria-label="Время анимации">
+<output></output><a href="crisis.html">К игре →</a></footer>
+</main>
+<!-- imports -->
+<script type="module">
+import { apache } from 'air-support.js';
+import { carrier } from 'armored.js';
+import { vehicleSprite, spritesLoaded } from 'sprites.js';
+import { Crowd, WAIT, FIGHT, RUN, sniperPose, brute } from 'crowd.js';
+
+const g=document.querySelector('canvas').getContext('2d');
+const button=document.querySelector('button'), slider=document.querySelector('input'), time=document.querySelector('output');
+const map={cw:1000,ch:1000,zoom:16,screenToWorld:()=>[0,128],
+  data:{w:20,h:20,at:new Int16Array(400).fill(-1),road:new Uint8Array(400).fill(1)}};
+const crowd=new Crowd(map);
+const sprites=['stars','police','sniper'].map(k=>vehicleSprite(k,0,0,true));
+const originals=sprites.map(s=>s.img);
+await spritesLoaded();
+// В витрине показываем исходные контуры даже при шестнадцатикратном увеличении.
+sprites.forEach((s,i)=>s.img=originals[i]);
+g.scale(2,2);
+g.textAlign='center';
+function title(x,name,action){
+  g.fillStyle='#192f37';g.font='bold 21px Segoe UI';g.fillText(name,x,334);
+  g.fillStyle='#415952';g.font='15px Segoe UI';g.fillText(action,x,359);
+}
+function person(x,t,role,pose,actor,effort,brace,stride){
+  crowd.begin(map,t);
+  const v=crowd.add(300,300,role,pose,0,1,null,actor);
+  Object.assign(v.state,{effort,brace,stride,cycle:t*3*Math.PI});
+  g.save();g.translate(x,270);g.scale(16,16);g.translate(-v.x,-v.y);v.paint(g);g.restore();
+}
+function render(t){
+  g.fillStyle='#c9d0be';g.fillRect(0,0,1990,390);
+  g.strokeStyle='#34474514';g.beginPath();
+  for(let i=-12;i<19;i++){
+    g.moveTo(0,i*64);g.lineTo(1990,i*64+995);
+    g.moveTo(0,i*64);g.lineTo(1990,i*64-995);
+  }
+  g.stroke();
+  g.fillStyle='#31443f25';g.fillRect(510,34,1,326);
+  const phase=t*Math.PI/2;
+  apache(g,280+Math.sin(phase)*12,190+Math.sin(phase*2)*4,t,3.8,.4+.23*Math.sin(phase),.06*Math.sin(phase-.8));
+  title(255,'«Апач»','Воздушная поддержка');
+  g.fillStyle='#31443f25';g.fillRect(890,34,1,326);
+  const heading=.68+.28*Math.sin(phase*.5);
+  carrier(g,700,221,10,heading,t,heading-.3*Math.cos(phase));
+  title(700,'БТР','Городской патруль');
+  g.save();g.translate(380,0);
+  person(613,t,1,WAIT,{guard:true,station:{checking:1}},0,0,0);
+  title(613,'Полиция','Сигнал на КПП');
+  const low=Math.max(0,Math.min(1,.5+Math.sin(phase)*1.6));
+  const brace=low*low*(3-2*low);
+  const burst=brace>.8?{start:.56,shots:4,gap:.083}:null;
+  person(814,t,0,FIGHT,{covering:true,action:burst},.2+.8*brace,brace,0);
+  title(814,'S.T.A.R.S.','Смена стойки');
+  person(1013+8*Math.cos(phase),t,1,RUN,{retreat:true},.8,0,.92);
+  title(1013,'Патруль','Отход');
+  g.restore();
+  g.fillStyle='#31443f25';g.fillRect(1485,34,1,326);
+  const f=(t/2)%1,spot={x:23.36+.56*Math.sin(phase),y:-4+2.18*Math.sin(t*5.2)**2};
+  const pose=sniperPose(0,0,1,spot);
+  const sniper={id:1,sniper:true,onRoof:true,action:{start:.66,shots:1,gap:0}};
+  g.save();g.translate(1569,238);g.scale(12.8,12.8);
+  g.fillStyle='#4b6067';g.beginPath();g.moveTo(-5.4,.15);g.lineTo(.1,-2.6);
+  g.lineTo(5.6,.15);g.lineTo(.1,2.9);g.closePath();g.fill();
+  g.fillStyle='#36454c';g.beginPath();g.moveTo(-5.4,.15);g.lineTo(.1,2.9);
+  g.lineTo(5.6,.15);g.lineTo(5.6,.78);g.lineTo(.1,3.54);g.lineTo(-5.4,.78);g.fill();
+  crowd.rooftop(g,0,0,sniper,f,pose);
+  g.globalAlpha=Math.max(0,Math.min(1,f*7,(.92-f)*10));
+  g.lineWidth=.21;g.strokeStyle='#e1423c';g.beginPath();
+  g.moveTo(pose.x,pose.y);g.lineTo(spot.x,spot.y);g.stroke();
+  if(f>.66&&f<.735){
+    g.fillStyle='#ffe3a2';g.beginPath();g.arc(pose.x,pose.y,.85,0,2*Math.PI);g.fill();
+  }
+  g.restore();
+  title(1618,'Снайпер','На крыше');
+  g.save();g.translate(1868+7*Math.sin(phase),274);g.scale(13,13);
+  brute(g,0,0,-1,t,1,.65,{});g.restore();
+  title(1868,'Танк','Тяжёлый заражённый');
+  slider.value=t;time.value=t.toFixed(2).replace('.',',')+' с';
+  button.textContent=paused?'Смотреть':'Пауза';
+}
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,t=.75,last=performance.now();
+button.onclick=()=>{paused=!paused;last=performance.now();render(t)};
+slider.oninput=()=>{paused=true;t=+slider.value;render(t)};
+function tick(now){
+  if(!paused&&!document.hidden&&now-last>=15){
+    t=(t+Math.min(.08,(now-last)/1000))%8;last=now;
+    render(t);
+  }
+  requestAnimationFrame(tick);
+}
+render(t);requestAnimationFrame(tick);
+</script></html>
